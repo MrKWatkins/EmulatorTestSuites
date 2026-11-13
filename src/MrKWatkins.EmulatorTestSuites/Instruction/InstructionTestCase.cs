@@ -5,17 +5,10 @@ namespace MrKWatkins.EmulatorTestSuites.Instruction;
 /// </summary>
 /// <typeparam name="THarness">The type of harness used to execute the test case.</typeparam>
 /// <typeparam name="TCycle">The type used to represent recorded cycles.</typeparam>
-public abstract class InstructionTestCase<THarness, TCycle> : TestCase<THarness>
+/// <param name="id">The unique identifier for this test case.</param>
+public abstract class InstructionTestCase<THarness, TCycle>(string id) : TestCase<THarness>(id)
     where THarness : TestHarness<TCycle>
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="InstructionTestCase{THarness, TCycle}" /> class.
-    /// </summary>
-    /// <param name="id">The unique identifier for this test case.</param>
-    protected InstructionTestCase(string id)
-        : base(id)
-    {
-    }
 
     /// <summary>
     /// Creates and initializes a harness for instruction execution.

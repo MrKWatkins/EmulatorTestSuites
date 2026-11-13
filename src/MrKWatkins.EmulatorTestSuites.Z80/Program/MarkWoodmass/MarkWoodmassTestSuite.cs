@@ -35,10 +35,8 @@ public sealed class MarkWoodmassTestSuite : ProgramTestSuite<MarkWoodmassTestCas
     };
 
     private MarkWoodmassTestSuite(MarkWoodmassTestType type)
-        : base(type.ToString(), new Uri("https://worldofspectrum.org/forums/discussion/20345"))
-    {
+        : base(type.ToString(), new Uri("https://worldofspectrum.org/forums/discussion/20345")) =>
         Type = type;
-    }
 
     /// <summary>
     /// Gets the type of test suite.

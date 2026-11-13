@@ -13,8 +13,7 @@ public sealed class InterruptTestSuite : TestSuite
     public static readonly InterruptTestSuite Instance = new();
 
     private InterruptTestSuite()
-        : base("Interrupt", new Uri("https://github.com/floooh/chips-test/blob/master/tests/z80-int.c"))
-    {
+        : base("Interrupt", new Uri("https://github.com/floooh/chips-test/blob/master/tests/z80-int.c")) =>
         TestCases =
         [
             InterruptTestCase.CreateMode0(),
@@ -28,7 +27,6 @@ public sealed class InterruptTestSuite : TestSuite
             InterruptTestCase.CreateInterruptFullyExecutesOverlappedInstruction(1),
             InterruptTestCase.CreateInterruptFullyExecutesOverlappedInstruction(2)
         ];
-    }
 
     /// <summary>
     /// Gets the interrupt test cases.

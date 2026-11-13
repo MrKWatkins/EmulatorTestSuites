@@ -36,10 +36,8 @@ public sealed class ZEXALLTestSuite : ProgramTestSuite<ZEXALLTestCase>
     };
 
     private ZEXALLTestSuite(ZEXALLTestType type)
-        : base(type.ToString(), new Uri("https://github.com/agn453/ZEXALL"))
-    {
+        : base(type.ToString(), new Uri("https://github.com/agn453/ZEXALL")) =>
         Type = type;
-    }
 
     /// <summary>
     /// Gets the type of this ZEXALL test suite.

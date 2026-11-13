@@ -5,9 +5,9 @@ using GeneratorPaths = MrKWatkins.EmulatorTestSuites.Z80.SingleStepTestCaseGener
 ClearOutput(GeneratorPaths.M6502Output);
 
 await Parallel.ForEachAsync(Z80JsonTestCases.EnumerateTestCases(),
-    (testCase, _) => MrKWatkins.EmulatorTestSuites.Z80.SingleStepTestCaseGenerator.Z80TestCaseGenerator.Generate(testCase));
+    (testCase, _) => MrKWatkins.EmulatorTestSuites.Z80.SingleStepTestCaseGenerator.Z80TestCaseGenerator.Generate(testCase)).ConfigureAwait(false);
 await Parallel.ForEachAsync(M6502JsonTestCases.EnumerateTestCases(),
-    (testCase, _) => MrKWatkins.EmulatorTestSuites.Z80.SingleStepTestCaseGenerator.M6502TestCaseGenerator.Generate(testCase));
+    (testCase, _) => MrKWatkins.EmulatorTestSuites.Z80.SingleStepTestCaseGenerator.M6502TestCaseGenerator.Generate(testCase)).ConfigureAwait(false);
 
 static void ClearOutput(string path)
 {

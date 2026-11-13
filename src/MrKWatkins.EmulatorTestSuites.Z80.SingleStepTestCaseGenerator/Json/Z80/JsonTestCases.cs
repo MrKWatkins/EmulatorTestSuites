@@ -13,12 +13,12 @@ public static class JsonTestCases
         var jsonTemp = new DirectoryInfo(Paths.Z80JsonTemp);
         if (!RequiresDownload(jsonTemp))
         {
-            await Download(jsonTemp, cancellationToken);
+            await Download(jsonTemp, cancellationToken).ConfigureAwait(false);
         }
 
         foreach (var json in jsonTemp.EnumerateFiles("*.json", SearchOption.TopDirectoryOnly))
         {
-            var steps = await LoadJson(json, cancellationToken);
+            var steps = await LoadJson(json, cancellationToken).ConfigureAwait(false);
             yield return (steps[0].Name[..^5], steps);
         }
     }
@@ -26,8 +26,9 @@ public static class JsonTestCases
     [Pure]
     private static async Task<IReadOnlyList<TestStep>> LoadJson(FileInfo json, CancellationToken cancellationToken)
     {
-        await using var stream = File.OpenRead(json.FullName);
-        var steps = await JsonSerializer.DeserializeAsync<TestStep[]>(stream, cancellationToken: cancellationToken);
+        var stream = File.OpenRead(json.FullName);
+        await using var streamDisposal = stream.ConfigureAwait(false);
+        var steps = await JsonSerializer.DeserializeAsync<TestStep[]>(stream, cancellationToken: cancellationToken).ConfigureAwait(false);
         return steps!;
     }
 
@@ -36,9 +37,9 @@ public static class JsonTestCases
 
     private static async Task Download(DirectoryInfo jsonTemp, CancellationToken cancellationToken = default)
     {
-        using var zip = await DownloadRepository(cancellationToken);
+        using var zip = await DownloadRepository(cancellationToken).ConfigureAwait(false);
 
-        await ExtractTests(jsonTemp, zip, cancellationToken);
+        await ExtractTests(jsonTemp, zip, cancellationToken).ConfigureAwait(false);
     }
 
     [MustDisposeResource]
@@ -50,10 +51,12 @@ public static class JsonTestCases
         Console.WriteLine($"Downloading {uri} to temporary file {temporaryFile.Path}");
         // ReSharper disable once ShortLivedHttpClient
         using var client = new HttpClient();
-        await using var repository = await client.GetStreamAsync(uri, cancellationToken);
+        var repository = await client.GetStreamAsync(uri, cancellationToken).ConfigureAwait(false);
+        await using var repositoryDisposal = repository.ConfigureAwait(false);
 
-        await using var file = temporaryFile.OpenWrite();
-        await repository.CopyToAsync(file, cancellationToken);
+        var file = temporaryFile.OpenWrite();
+        await using var fileDisposal = file.ConfigureAwait(false);
+        await repository.CopyToAsync(file, cancellationToken).ConfigureAwait(false);
 
         return temporaryFile;
     }
@@ -64,8 +67,10 @@ public static class JsonTestCases
 
         jsonTemp.Create();
 
-        await using var zipStream = repository.OpenRead();
-        await using var zip = new ZipArchive(zipStream, ZipArchiveMode.Read);
+        var zipStream = repository.OpenRead();
+        await using var zipStreamDisposal = zipStream.ConfigureAwait(false);
+        var zip = new ZipArchive(zipStream, ZipArchiveMode.Read);
+        await using var zipDisposal = zip.ConfigureAwait(false);
 
         var testEntries = zip.Entries.Where(e =>
             !string.IsNullOrWhiteSpace(e.Name) &&
@@ -78,9 +83,11 @@ public static class JsonTestCases
 
             Console.WriteLine($"Extracting test {entry.Name} to {path}...");
 
-            await using var entryStream = await entry.OpenAsync(cancellationToken);
-            await using var fileStream = File.Create(path);
-            await entryStream.CopyToAsync(fileStream, cancellationToken);
+            var entryStream = await entry.OpenAsync(cancellationToken).ConfigureAwait(false);
+            await using var entryStreamDisposal = entryStream.ConfigureAwait(false);
+            var fileStream = File.Create(path);
+            await using var fileStreamDisposal = fileStream.ConfigureAwait(false);
+            await entryStream.CopyToAsync(fileStream, cancellationToken).ConfigureAwait(false);
         }
     }
 }

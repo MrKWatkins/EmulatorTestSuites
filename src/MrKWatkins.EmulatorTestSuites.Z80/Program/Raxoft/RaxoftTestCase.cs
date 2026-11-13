@@ -8,10 +8,8 @@ public sealed class RaxoftTestCase : ProgramTestCase
     private const ushort StartAddress = 0x8000;
 
     internal RaxoftTestCase(string id, ushort testAddress, byte[] memory, ushort testTableStartAddress)
-        : base(id, testAddress, memory)
-    {
+        : base(id, testAddress, memory) =>
         TestTableStartAddress = testTableStartAddress;
-    }
 
     private protected override ushort StopAddress => 0x0000;
 

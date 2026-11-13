@@ -8,10 +8,8 @@ public abstract class ProgramTestCase : TestCase
     private readonly byte[] memory;
 
     private protected ProgramTestCase(string id, byte[] memory)
-        : base(id)
-    {
+        : base(id) =>
         this.memory = memory;
-    }
 
     /// <summary>
     /// Executes the test case with the specified test output.

@@ -3,14 +3,11 @@ namespace MrKWatkins.EmulatorTestSuites.Z80.Instruction;
 /// <summary>
 /// A test case from an <see cref="InstructionTestSuite{TTestCase}" />.
 /// </summary>
-public abstract class InstructionTestCase : global::MrKWatkins.EmulatorTestSuites.Instruction.InstructionTestCase<Z80TestHarness, Cycle>
+public abstract class InstructionTestCase(
+    string id,
+    InstructionTestSuiteOptions options
+) : global::MrKWatkins.EmulatorTestSuites.Instruction.InstructionTestCase<Z80TestHarness, Cycle>(id)
 {
-    protected InstructionTestCase(string id, InstructionTestSuiteOptions options)
-        : base(id)
-    {
-        AssertionsToRun = options.GetAssertionsToRunFor(id);
-        MemoryCycleMethod = options.MemoryCycleMethod;
-    }
 
     /// <summary>
     /// Gets the name of the test case.
@@ -26,20 +23,18 @@ public abstract class InstructionTestCase : global::MrKWatkins.EmulatorTestSuite
     /// <summary>
     /// The <see cref="TestAssertions" /> to run for this test case.
     /// </summary>
-    public TestAssertions AssertionsToRun { get; }
+    public TestAssertions AssertionsToRun { get; } = options.GetAssertionsToRunFor(id);
 
     // TODO: This should be on the test harness.
     /// <summary>
     /// The <see cref="MemoryCycleMethod" /> used by the emulator being tested.
     /// </summary>
-    public MemoryCycleMethod MemoryCycleMethod { get; }
+    public MemoryCycleMethod MemoryCycleMethod { get; } = options.MemoryCycleMethod;
 
     [Pure]
     private protected TTestHarness CreateZ80<TTestHarness>()
-        where TTestHarness : Z80TestHarness, new()
-    {
-        return CreateTestHarness<TTestHarness>();
-    }
+        where TTestHarness : Z80TestHarness, new() =>
+        CreateTestHarness<TTestHarness>();
 
     protected override void InitializeTestHarness(Z80TestHarness z80)
     {

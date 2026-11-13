@@ -13,10 +13,8 @@ public abstract class ProgramTestSuite<TTestCase> : TestSuite
     private readonly Lazy<IReadOnlyList<TTestCase>> lazyTestCases;
 
     private protected ProgramTestSuite(string name, Uri source)
-        : base(name, source)
-    {
+        : base(name, source) =>
         lazyTestCases = new Lazy<IReadOnlyList<TTestCase>>(() => EnumerateTestCases().ToList());
-    }
 
     private protected abstract ushort TestTableStartAddress { get; }
 

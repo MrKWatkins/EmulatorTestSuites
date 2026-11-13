@@ -11,9 +11,12 @@ public abstract class TestCaseGenerator<TStep>(string cpuName, string outputDire
 
         Directory.CreateDirectory(outputDirectory);
 
-        await using var stream = File.Create(output);
-        await using var compressed = new BrotliStream(stream, new BrotliCompressionOptions { Quality = 11 });
-        await using var binaryWriter = new BinaryWriter(compressed);
+        var stream = File.Create(output);
+        await using var streamDisposal = stream.ConfigureAwait(false);
+        var compressed = new BrotliStream(stream, new BrotliCompressionOptions { Quality = 11 });
+        await using var compressedDisposal = compressed.ConfigureAwait(false);
+        var binaryWriter = new BinaryWriter(compressed);
+        await using var binaryWriterDisposal = binaryWriter.ConfigureAwait(false);
         WriteSteps(binaryWriter, testCase.Steps);
 
         Console.WriteLine($"Generated {cpuName} test case {testCase.Name} at {output}");

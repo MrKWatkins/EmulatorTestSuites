@@ -4,21 +4,14 @@ namespace MrKWatkins.EmulatorTestSuites;
 /// Base class for emulator test cases.
 /// </summary>
 /// <typeparam name="THarness">The type of harness used to execute the test case.</typeparam>
-public abstract class TestCase<THarness>
+/// <param name="id">The unique identifier for this test case.</param>
+public abstract class TestCase<THarness>(string id)
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="TestCase{THarness}" /> class.
-    /// </summary>
-    /// <param name="id">The unique identifier for this test case.</param>
-    protected TestCase(string id)
-    {
-        Id = id;
-    }
 
     /// <summary>
     /// Gets the unique identifier for this test case.
     /// </summary>
-    public string Id { get; }
+    public string Id { get; } = id;
 
     /// <summary>
     /// Gets the display name of the test case. By default, returns the <see cref="Id"/>.

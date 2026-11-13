@@ -17,12 +17,9 @@ public sealed class InterruptTestSuiteTests
     }
 
     [Test]
-    public void Execute_Requires_A_Steppable_Harness()
-    {
-        Assert.That(
+    public void Execute_Requires_A_Steppable_Harness() => Assert.That(
             () => InterruptTestSuite.Instance.TestCases[0].Execute<NonSteppableInterruptTestHarness>(),
             Throws.TypeOf<NUnit.Framework.AssertionException>().With.Message.Contains(nameof(Z80SteppableTestHarness)));
-    }
 
     [Test]
     public void Execute_Can_Run_A_Representative_Halt_Case()

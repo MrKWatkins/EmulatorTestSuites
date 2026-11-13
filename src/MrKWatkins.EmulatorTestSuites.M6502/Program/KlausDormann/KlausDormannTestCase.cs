@@ -22,7 +22,7 @@ public sealed class KlausDormannTestCase : ProgramTestCase
 
     private protected override void AssertCompleted(M6502TestHarness m6502, ushort stopAddress, TextWriter? testOutput)
     {
-        if (stopAddress != SuccessAddress && stopAddress != SteppableSuccessAddress)
+        if (stopAddress is not SuccessAddress and not SteppableSuccessAddress)
         {
             m6502.AssertFail($"Klaus Dormann functional test failed at trap 0x{stopAddress:X4}.");
             return;

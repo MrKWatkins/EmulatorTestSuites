@@ -3,10 +3,6 @@ namespace MrKWatkins.EmulatorTestSuites.ZXSpectrum;
 /// <summary>
 /// Base class for test cases that validate ZX Spectrum emulator implementations.
 /// </summary>
-public abstract class ZXSpectrumTestCase : TestCase<ZXSpectrumTestHarness>
+public abstract class ZXSpectrumTestCase(string id) : TestCase<ZXSpectrumTestHarness>(id)
 {
-    protected ZXSpectrumTestCase(string id)
-        : base(id)
-    {
-    }
 }

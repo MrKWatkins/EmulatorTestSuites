@@ -78,10 +78,7 @@ public sealed class ProgramTestCaseTests
 
         public override void AssertFail(string message) => Assert.Fail(message);
 
-        protected void AdvanceWithoutCompleting()
-        {
-            TStates += TimeoutTStates;
-        }
+        protected void AdvanceWithoutCompleting() => TStates += TimeoutTStates;
     }
 
     private sealed class HangingInstructionProgramTestHarness : HangingProgramTestHarnessBase

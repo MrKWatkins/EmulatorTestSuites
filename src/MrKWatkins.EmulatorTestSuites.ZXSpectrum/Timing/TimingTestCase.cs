@@ -180,7 +180,7 @@ public sealed class TimingTestCase : ZXSpectrumTestCase
     [Pure]
     private static TimingResult ReadExpectedResult(Z80TestHarness z80, TimingType timingType, byte testNumber, bool contended)
     {
-        var address = (ushort)(ExpectedResultAddress + testNumber * 10 + (contended ? 5 : 0));
+        var address = (ushort)(ExpectedResultAddress + (testNumber * 10) + (contended ? 5 : 0));
         if (timingType == TimingType.Late)
         {
             address += LateTimingOffset;

@@ -70,12 +70,9 @@ public sealed class TimingTestSuiteTests
     }
 
     [Test]
-    public void Execute_Fails_When_Program_Exceeds_MaximumTStates()
-    {
-        Assert.That(
+    public void Execute_Fails_When_Program_Exceeds_MaximumTStates() => Assert.That(
             () => TimingTestSuite.Instance.TestCases[0].Execute<HangingTimingTestHarness>(),
             Throws.TypeOf<NUnit.Framework.AssertionException>().With.Message.Contains("Program test exceeded"));
-    }
 
     private sealed class EarlyInstructionTimingTestHarness() : FakeSpectrumTestHarness(new EarlyInstructionTimingZ80());
 
@@ -111,10 +108,7 @@ public sealed class TimingTestSuiteTests
 
     private abstract class FakeSpectrumTestHarness : ZXSpectrumTestHarness
     {
-        private protected FakeSpectrumTestHarness(Z80TestHarness z80)
-        {
-            Z80 = z80;
-        }
+        private protected FakeSpectrumTestHarness(Z80TestHarness z80) => Z80 = z80;
 
         public override Z80TestHarness Z80 { get; }
 
@@ -309,7 +303,7 @@ public sealed class TimingTestSuiteTests
             }
             else
             {
-                var expectedAddress = (ushort)(57856 + testNumber * 10 + ReadByteFromMemory(40002) * 5);
+                var expectedAddress = (ushort)(57856 + (testNumber * 10) + (ReadByteFromMemory(40002) * 5));
                 if (UseLateTimings)
                 {
                     expectedAddress += 512;
@@ -400,7 +394,7 @@ public sealed class TimingTestSuiteTests
             }
             else
             {
-                var expectedAddress = (ushort)(57856 + testNumber * 10 + ReadByteFromMemory(40002) * 5);
+                var expectedAddress = (ushort)(57856 + (testNumber * 10) + (ReadByteFromMemory(40002) * 5));
                 if (UseLateTimings)
                 {
                     expectedAddress += 512;

@@ -10,10 +10,8 @@ public abstract class ProgramTestSuite<TTestCase> : TestSuite
     private readonly Lazy<IReadOnlyList<TTestCase>> lazyTestCases;
 
     private protected ProgramTestSuite(string name, Uri source)
-        : base(name, source)
-    {
+        : base(name, source) =>
         lazyTestCases = new Lazy<IReadOnlyList<TTestCase>>(() => EnumerateTestCases().ToList());
-    }
 
     /// <summary>
     /// Gets the list of test cases in this test suite.

@@ -14,7 +14,7 @@ internal static class FuseFormat
     {
         using var reader = new StreamReader(stream);
 
-        var inputs = new Dictionary<string, FuseZ80InputState>();
+        var inputs = new Dictionary<string, FuseZ80InputState>(StringComparer.Ordinal);
         while (reader.ReadLine() is { } name)
         {
             if (string.IsNullOrWhiteSpace(name))
@@ -37,7 +37,7 @@ internal static class FuseFormat
     {
         using var reader = new StreamReader(stream);
 
-        var expecteds = new Dictionary<string, FuseZ80ExpectedState>();
+        var expecteds = new Dictionary<string, FuseZ80ExpectedState>(StringComparer.Ordinal);
         while (reader.ReadLine() is { } name)
         {
             if (string.IsNullOrWhiteSpace(name))
