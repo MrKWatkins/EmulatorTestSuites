@@ -9,5 +9,5 @@
 - Preserve embedded test data and its third-party licences and notices. Do not regenerate or download upstream suites for a build migration. The generator's output directories are found relative to `EmulatorTestSuites.slnx`.
 - Build and Release call `MrKWatkins/build/dotnet/project`; Release publishes prevalidated packages through NuGet trusted publishing and documentation through GitHub Pages.
 - Handwritten Markdown lives in `docs/content`, retaining the CPU subfolders. `docs/site.json` defines guide navigation and all five API inputs. Project spelling terms live in `docs/vocabulary`.
-- Preview with `python3 docs/preview.py` or the JetBrains **Preview documentation** configuration, then open `http://localhost:5173/EmulatorTestSuites/`. Docker and the .NET 10 SDK are required.
+- Preview with `python3 docs/preview.py` or the JetBrains **Preview documentation** configuration, then open `http://localhost:5173/EmulatorTestSuites/`. Docker and the .NET 11 SDK are required.
 - Generated API pages, package output and rendered sites belong in ignored `artifacts`; never commit them. Keep project automation in Python.

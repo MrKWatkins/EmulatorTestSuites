@@ -36,7 +36,7 @@ then publishes the prepared packages and documentation. Leave the version blank 
 Both publication options default to true. Turn **publish-packages** off to update only documentation without creating a package or release tag.
 The API reference then uses the latest released source; `api-ref` can select corrected XML comments from another commit.
 
-Preview with `python3 docs/preview.py` or **Preview documentation** in a JetBrains IDE, with Docker and the .NET 10 SDK installed.
+Preview with `python3 docs/preview.py` or **Preview documentation** in a JetBrains IDE, with Docker and the .NET 11 SDK installed.
 Open `http://localhost:5173/EmulatorTestSuites/`. Generated API pages and site output remain ignored build artifacts.
 
 Configure NuGet trusted publishing for repository `EmulatorTestSuites`, workflow `release.yml`, environment `github-pages`, owner `MrKWatkins` and all five packages.

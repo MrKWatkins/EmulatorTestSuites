@@ -92,11 +92,11 @@
   "api": {
     "generator": "sesharp",
     "assemblies": [
-      "src/MrKWatkins.EmulatorTestSuites/bin/Release/net10.0/MrKWatkins.EmulatorTestSuites.dll",
-      "src/MrKWatkins.EmulatorTestSuites.M6502/bin/Release/net10.0/MrKWatkins.EmulatorTestSuites.M6502.dll",
-      "src/MrKWatkins.EmulatorTestSuites.Z80/bin/Release/net10.0/MrKWatkins.EmulatorTestSuites.Z80.dll",
-      "src/MrKWatkins.EmulatorTestSuites.Z80N/bin/Release/net10.0/MrKWatkins.EmulatorTestSuites.Z80N.dll",
-      "src/MrKWatkins.EmulatorTestSuites.ZXSpectrum/bin/Release/net10.0/MrKWatkins.EmulatorTestSuites.ZXSpectrum.dll"
+      "src/MrKWatkins.EmulatorTestSuites/bin/Release/net11.0/MrKWatkins.EmulatorTestSuites.dll",
+      "src/MrKWatkins.EmulatorTestSuites.M6502/bin/Release/net11.0/MrKWatkins.EmulatorTestSuites.M6502.dll",
+      "src/MrKWatkins.EmulatorTestSuites.Z80/bin/Release/net11.0/MrKWatkins.EmulatorTestSuites.Z80.dll",
+      "src/MrKWatkins.EmulatorTestSuites.Z80N/bin/Release/net11.0/MrKWatkins.EmulatorTestSuites.Z80N.dll",
+      "src/MrKWatkins.EmulatorTestSuites.ZXSpectrum/bin/Release/net11.0/MrKWatkins.EmulatorTestSuites.ZXSpectrum.dll"
     ]
   }
 }
